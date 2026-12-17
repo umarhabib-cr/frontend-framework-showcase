@@ -44,6 +44,9 @@ npm run build:api
 npm run build:vue
 npm run build:angular
 npm run test:vue
+npm run test:angular
+# Run both suites
+npm test
 ```
 
 The API uses in-memory demo data; changes reset when the API restarts. For production, add persistent storage, authentication/authorization, rate limiting, structured logging and a strict CORS allowlist.
