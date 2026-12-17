@@ -69,10 +69,9 @@ describe('Project API', () => {
 
     const deleted = await fetch(`${baseUrl}/api/projects/${createdBody.data.id}`, { method: 'DELETE' });
     assert.equal(deleted.status, 204);
-    const missing = await fetch(`${baseUrl}/api/projects/${createdBody.data.id}`);
-    assert.equal(missing.status, 200);
-    const missingBody = await missing.json() as { data: unknown[] };
-    assert.equal(missingBody.data.length, 0);
+    const listing = await fetch(`${baseUrl}/api/projects`);
+    const listingBody = await listing.json() as { data: Array<{ id: string }> };
+    assert.equal(listingBody.data.some(project => project.id === createdBody.data.id), false);
   });
 
   it('returns 404 when updating or deleting an unknown project', async () => {
