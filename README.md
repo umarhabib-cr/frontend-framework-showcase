@@ -1,61 +1,51 @@
-# Frontend Framework Showcase
+# Multi-Framework Frontend Showcase
 
-A dark, responsive project-management workspace implemented twice: once with **Vue 3** and once with **Angular**. Both clients consume the same typed Express API and share a framework-neutral TypeScript contract.
+A dark, responsive project-management workspace implemented independently in **Vue 3** and **Angular 19**. Both clients consume the same typed Express REST API and shared TypeScript domain contract.
 
 ## Applications
 
-| App | Stack | Local URL | Purpose |
-|---|---|---|---|
-| Vue edition | Vue 3, TypeScript, Pinia, Vue Router, Vite | http://localhost:5173 | Composition API, store-driven state, route-based views |
-| Angular edition | Angular 19, TypeScript, Signals, standalone components, Router | http://localhost:4200 | Dependency injection, reactive signals, template control flow |
-| API | Node.js, Express, TypeScript | http://localhost:4000 | Shared REST API and in-memory sample data |
+| App | Stack | Local URL |
+|---|---|---|
+| Vue edition | Vue 3, TypeScript, Pinia, Vue Router, Vite | http://localhost:5173 |
+| Angular edition | Angular 19, TypeScript, standalone components, Signals, HttpClient | http://localhost:4200 |
+| API | Node.js, Express, TypeScript | http://localhost:4000 |
 
 ## Features
 
-- Dashboard metrics for total, planning, in-progress and completed projects.
-- Project listing with live search.
-- Create projects with required-field validation.
-- Update project status and delete projects.
-- Shared REST API contract across both implementations.
-- Responsive dark UI, accessible labels and semantic page structure.
-- API health endpoint and consistent JSON error responses.
-- GitHub Actions build pipeline and Docker Compose development environment.
+- Dashboard with total, planning, in-progress and completed metrics.
+- Project directory with live search.
+- Create projects with client and server validation.
+- Change project status and delete projects.
+- Shared API contract and consistent response envelopes.
+- Responsive dark interface and accessible form labels.
+- Docker-free local setup; Docker support can be added for deployment scenarios.
 
 ## Requirements
 
-- Node.js 20.11 or newer
-- npm 10.2 or newer
-- Docker Desktop (optional, for container-based development)
+- Node.js 20.11+
+- npm 10.2+
 
-## Quick start
+## Setup
 
 ```bash
 npm install
 npm run dev:api
 npm run dev:vue
+# In another terminal:
 npm run dev:angular
 ```
 
-Open Vue at http://localhost:5173 or Angular at http://localhost:4200. API health: http://localhost:4000/api/health.
+Vue: http://localhost:5173 · Angular: http://localhost:4200 · API health: http://localhost:4000/api/health
 
 ## Build and test
 
 ```bash
-npm run build
+npm run build:api
+npm run build:vue
+npm run build:angular
 npm run test:vue
 ```
 
-The API currently stores data in memory for a zero-configuration portfolio demo. Restarting the API resets the sample dataset. For production use, replace the in-memory store with a database, add authentication/authorization, request rate limiting, structured logging, and environment-specific CORS policy.
+The API uses in-memory demo data; changes reset when the API restarts. For production, add persistent storage, authentication/authorization, rate limiting, structured logging and a strict CORS allowlist.
 
-## Architecture
-
-- `apps/api`: Express REST API
-- `apps/vue-showcase`: Vue 3 + Pinia + Vue Router
-- `apps/angular-showcase`: Angular standalone components + Signals
-- `packages/contracts`: Shared TypeScript domain types
-
-This is a portfolio and learning showcase, not a production multi-tenant product. The two frontend applications are independently runnable and share the API contract/backend, not a cross-framework UI runtime.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+See [Architecture](docs/ARCHITECTURE.md) for implementation details. MIT licensed.
