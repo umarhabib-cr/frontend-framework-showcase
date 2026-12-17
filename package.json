@@ -3,10 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "A comparison of Vue 3 and Angular using a shared TypeScript project-management API.",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev:vue": "npm run dev --workspace=@showcase/vue-app",
     "dev:angular": "npm run start --workspace=@showcase/angular-app",
@@ -15,12 +12,10 @@
     "build:vue": "npm run build --workspace=@showcase/vue-app",
     "build:angular": "npm run build --workspace=@showcase/angular-app",
     "build": "npm run build:api && npm run build:vue && npm run build:angular",
+    "test:api": "npm run test --workspace=@showcase/api",
     "test:vue": "npm run test --workspace=@showcase/vue-app",
-    "test": "npm run test:vue && npm run test:angular",
-    "test:angular": "vitest run --root . apps/angular-showcase/src/app/project-utils.test.ts"
+    "test:angular": "vitest run --root . apps/angular-showcase/src/app/project-utils.test.ts",
+    "test": "npm run test:api && npm run test:vue && npm run test:angular"
   },
-  "engines": {
-    "node": ">=20.11.0",
-    "npm": ">=10.2.0"
-  }
+  "engines": { "node": ">=20.11.0", "npm": ">=10.2.0" }
 }
