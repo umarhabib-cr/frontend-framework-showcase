@@ -15,13 +15,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      - name: Build API
-        run: npm run build:api
-      - name: Build Vue application
-        run: npm run build:vue
-      - name: Build Angular application
-        run: npm run build:angular
-      - name: Run all unit tests (Vue and Angular)
+      - name: Build all applications
+        run: npm run build
+      - name: Run API, Vue and Angular tests
         run: npm test
