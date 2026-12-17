@@ -16,9 +16,12 @@ A dark, responsive project-management workspace implemented independently in **V
 - Project directory with live search.
 - Create projects with client and server validation.
 - Change project status and delete projects.
+- Search and status filtering through the REST API.
 - Shared API contract and consistent response envelopes.
 - Responsive dark interface and accessible form labels.
-- Docker-free local setup; Docker support can be added for deployment scenarios.
+- Configurable CORS origin through `CORS_ORIGIN`.
+- API integration tests plus Vue and Angular unit tests.
+- GitHub Actions builds all three applications and runs every test suite.
 
 ## Requirements
 
@@ -30,6 +33,7 @@ A dark, responsive project-management workspace implemented independently in **V
 ```bash
 npm install
 npm run dev:api
+# In another terminal:
 npm run dev:vue
 # In another terminal:
 npm run dev:angular
@@ -40,15 +44,18 @@ Vue: http://localhost:5173 · Angular: http://localhost:4200 · API health: http
 ## Build and test
 
 ```bash
-npm run build:api
-npm run build:vue
-npm run build:angular
-npm run test:vue
-npm run test:angular
-# Run both suites
+npm run build
 npm test
 ```
 
-The API uses in-memory demo data; changes reset when the API restarts. For production, add persistent storage, authentication/authorization, rate limiting, structured logging and a strict CORS allowlist.
+Individual checks are also available as `npm run build:api`, `npm run build:vue`, `npm run build:angular`, `npm run test:api`, `npm run test:vue` and `npm run test:angular`.
+
+## Configuration
+
+`PORT` defaults to `4000`. `CORS_ORIGIN` accepts a comma-separated allowlist. When `CORS_ORIGIN` is omitted, the demo API allows cross-origin requests for easy local development.
+
+## Demo limitations
+
+The API uses in-memory demo data; changes reset when the API restarts. This is a portfolio demonstration, not a production multi-user system. Before production use, add persistent storage, authentication and authorization, rate limiting, structured logging, strict deployment-specific CORS configuration, and deployment secrets management.
 
 See [Architecture](docs/ARCHITECTURE.md) for implementation details. MIT licensed.
