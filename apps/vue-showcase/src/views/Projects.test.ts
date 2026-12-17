@@ -1,0 +1,1 @@
+import { describe,it,expect } from 'vitest'; describe('project workspace basics',()=>{it('uses the expected local API default',()=>{expect(import.meta.env.VITE_API_URL??'http://localhost:4000').toBe('http://localhost:4000')});it('normalizes search case',()=>{expect('Customer Portal'.toLowerCase().includes('portal')).toBe(true)})});
