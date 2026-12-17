@@ -17,7 +17,7 @@
     "build": "npm run build:api && npm run build:vue && npm run build:angular",
     "test:vue": "npm run test --workspace=@showcase/vue-app",
     "test": "npm run test:vue && npm run test:angular",
-    "test:angular": "npm run test --workspace=@showcase/vue-app -- ../angular-showcase/src/app/project-utils.test.ts"
+    "test:angular": "npm exec --workspace=@showcase/vue-app -- vitest run --root ../.. apps/angular-showcase/src/app/project-utils.test.ts"
   },
   "engines": {
     "node": ">=20.11.0",
