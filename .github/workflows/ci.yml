@@ -23,5 +23,5 @@ jobs:
         run: npm run build:vue
       - name: Build Angular application
         run: npm run build:angular
-      - name: Run Vue unit tests
-        run: npm run test:vue
+      - name: Run all unit tests (Vue and Angular)
+        run: npm test
